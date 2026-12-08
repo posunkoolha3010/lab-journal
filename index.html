@@ -1284,7 +1284,11 @@ function viewReagents() {
 const Drawer = {
   coll: null, id: null, stale: false,
   open(coll, id) { this.coll = coll; this.id = id; this.render(); $("#drawer").classList.add("open"); $("#drawer").setAttribute("aria-hidden", "false"); $("#scrim").classList.add("open"); $("#drBody").scrollTop = 0; },
-  close() { this.coll = this.id = null; $("#drawer").classList.remove("open"); $("#drawer").setAttribute("aria-hidden", "true"); $("#scrim").classList.remove("open"); render(); },
+  close() {
+    // A sample added with "+" and left untouched is not kept as an empty row.
+    if (this.coll === "samples") { const o = S.smp[this.id];
+      if (o && I18N["fz.newLabel"].includes(o.label) && !o.material && !o.location && !o.tubes && !o.notes && !o.experimentId && !(o.log || []).length) remove("samples", this.id); }
+    this.coll = this.id = null; $("#drawer").classList.remove("open"); $("#drawer").setAttribute("aria-hidden", "true"); $("#scrim").classList.remove("open"); render(); },
   doc() { return this.coll ? mapOf(this.coll)[this.id] : null; },
   render(keepScroll = true) {
     const body = $("#drBody"); const top = body.scrollTop; const o = this.doc();
